@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JUN's Apps · 자작 퍼팅연습 (ZeroPutt 호환)</title>
+<meta name="description" content="제로펏(ZeroPutt) 센서를 PC에서 쓰는 자작 퍼팅 연습 프로그램 '퍼팅 스튜디오' 다운로드">
+<style>
+  :root {
+    --bg: #0f1412; --panel: #161d1a; --line: #25302b; --text: #e9efe9; --muted: #9aa8a0;
+    --green: #3ccf7a; --green-2: #1f8f50; --accent: #f5d36b;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text);
+    font-family: "Pretendard", "Malgun Gothic", "Apple SD Gothic Neo", system-ui, sans-serif; line-height: 1.6; }
+  a { color: var(--green); }
+  .wrap { max-width: 980px; margin: 0 auto; padding: 0 20px; }
+  header.top { border-bottom: 1px solid var(--line); }
+  header.top .wrap { display: flex; align-items: center; height: 60px; gap: 12px; }
+  .logo { font-weight: 800; letter-spacing: -.02em; font-size: 18px; }
+  .logo span { color: var(--green); }
+  header.top nav { margin-left: auto; display: flex; gap: 18px; font-size: 14px; }
+  header.top nav a { color: var(--muted); text-decoration: none; }
+  header.top nav a:hover { color: var(--text); }
+
+  .intro { padding: 56px 0 28px; }
+  .intro h1 { font-size: clamp(28px, 4vw, 40px); margin: 0 0 8px; letter-spacing: -.03em; }
+  .intro p { color: #cdd8d0; margin: 0; }
+  .intro p.disc { color: var(--muted); font-size: 14px; margin-top: 6px; }
+  .shot { display: block; width: 100%; height: auto; border-bottom: 1px solid var(--line); }
+
+  .app { background: var(--panel); border: 1px solid var(--line); border-radius: 18px; overflow: hidden; margin-bottom: 40px; }
+  .hero { position: relative; height: 220px; overflow: hidden;
+    background: radial-gradient(120% 140% at 30% 120%, #2f9e5c 0%, #1d6e3f 45%, #12402a 100%); }
+  .hero::before { content: ""; position: absolute; inset: 0; opacity: .18;
+    background: repeating-linear-gradient(100deg, transparent 0 38px, rgba(255,255,255,.35) 38px 76px); }
+  .hole { position: absolute; right: 18%; top: 46%; width: 34px; height: 18px; border-radius: 50%;
+    background: #06120b; box-shadow: inset 0 3px 4px rgba(0,0,0,.8); }
+  .flag { position: absolute; right: calc(18% + 16px); top: calc(46% - 92px); width: 3px; height: 100px; background: #eee; }
+  .flag::after { content: ""; position: absolute; left: 3px; top: 0; border-left: 34px solid #e5484d;
+    border-top: 11px solid transparent; border-bottom: 11px solid transparent; }
+  .ball { position: absolute; left: 14%; top: 64%; width: 18px; height: 18px; border-radius: 50%;
+    background: radial-gradient(circle at 35% 30%, #fff, #d6d6d6 60%, #9a9a9a); box-shadow: 2px 4px 6px rgba(0,0,0,.45);
+    animation: roll 4.5s cubic-bezier(.2,.7,.3,1) infinite; }
+  .line { position: absolute; left: calc(14% + 9px); top: calc(64% + 9px); width: 66%; height: 2px;
+    transform-origin: left center; transform: rotate(-8.5deg);
+    background: repeating-linear-gradient(90deg, rgba(255,255,255,.7) 0 8px, transparent 8px 16px); opacity: .55; }
+  @keyframes roll {
+    0%, 12% { left: 14%; top: 64%; opacity: 1; }
+    78% { left: calc(82% - 9px); top: calc(46% + 0px); opacity: 1; }
+    86%, 100% { left: calc(82% - 9px); top: calc(46% + 0px); opacity: 0; }
+  }
+  @media (prefers-reduced-motion: reduce) { .ball { animation: none; } }
+  .hero .tag { position: absolute; left: 24px; top: 20px; background: rgba(0,0,0,.35); backdrop-filter: blur(4px);
+    padding: 4px 10px; border-radius: 99px; font-size: 13px; }
+
+  .body { padding: 28px; display: grid; grid-template-columns: 1fr 280px; gap: 32px; }
+  @media (max-width: 760px) { .body { grid-template-columns: 1fr; } }
+  .body h2 { margin: 0 0 4px; font-size: 28px; letter-spacing: -.02em; }
+  .slogan { color: var(--accent); margin: 0 0 14px; font-weight: 600; }
+  .desc { color: #cdd8d0; margin: 0 0 18px; }
+  .feats { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 10px 18px; }
+  @media (max-width: 520px) { .feats { grid-template-columns: 1fr; } }
+  .feats li { padding-left: 18px; position: relative; font-size: 14.5px; }
+  .feats li::before { content: ""; position: absolute; left: 0; top: .62em; width: 7px; height: 7px; border-radius: 50%; background: var(--green); }
+  .feats b { display: block; }
+  .feats span { color: var(--muted); font-size: 13.5px; }
+
+  .side { display: flex; flex-direction: column; gap: 14px; }
+  .dl { display: block; text-align: center; text-decoration: none; background: var(--green); color: #05220f;
+    font-weight: 800; font-size: 17px; padding: 14px; border-radius: 12px; transition: transform .1s, background .15s; }
+  .dl:hover { background: #52e08e; }
+  .dl:active { transform: translateY(1px); }
+  .dl small { display: block; font-weight: 600; font-size: 12.5px; opacity: .8; }
+  .meta { font-size: 13.5px; border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; }
+  .meta div { display: flex; justify-content: space-between; gap: 10px; padding: 3px 0; }
+  .meta dt, .meta .k { color: var(--muted); }
+  .meta .v { text-align: right; }
+  .note { font-size: 12.5px; color: var(--muted); }
+
+  details { border-top: 1px solid var(--line); }
+  details summary { cursor: pointer; padding: 16px 28px; font-weight: 700; list-style: none; }
+  details summary::-webkit-details-marker { display: none; }
+  details summary::before { content: "▸ "; color: var(--green); }
+  details[open] summary::before { content: "▾ "; }
+  details .in { padding: 0 28px 20px; color: #cdd8d0; font-size: 14.5px; }
+  details ol, details ul { margin: 0; padding-left: 20px; }
+  details li { margin: 4px 0; }
+  code, kbd { background: #0b100e; border: 1px solid var(--line); border-radius: 6px; padding: 1px 6px; font-size: 13px; }
+
+  footer { border-top: 1px solid var(--line); padding: 24px 0 40px; color: var(--muted); font-size: 13px; }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="../" style="color:inherit;text-decoration:none">JUN's <span>Apps</span></a>
+    <nav><a href="../">← 전체 프로그램</a></nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="intro">
+    <h1>자작 퍼팅연습 (ZeroPutt 호환)</h1>
+    <p>제로펏(ZeroPutt) 퍼팅 센서를 순정 앱 대신 PC에서 쓰려고 직접 만든 퍼팅 연습 프로그램 '퍼팅 스튜디오'입니다.</p>
+    <p class="disc">※ 개인적으로 만든 비공식 프로그램입니다. 제로펏 제조사와는 관계가 없습니다.</p>
+  </section>
+
+  <!-- ───────────── 퍼팅 스튜디오 ───────────── -->
+  <article class="app" id="putt-studio">
+    <img class="shot" src="../putt-studio.webp" width="1579" height="792"
+         alt="퍼팅 스튜디오 메인 화면: 3D 그린 배경 위에 연습 모드, 대전 모드, 드릴·게임, 기록·통계, 사용자, 설정 메뉴">
+
+
+    <div class="body">
+      <div>
+        <h2>퍼팅 스튜디오</h2>
+        <p class="slogan">매일 3분, 퍼팅이 바뀐다.</p>
+        <p class="desc">
+          ZeroPutt 퍼팅 센서를 PC에 블루투스로 연결해, 큰 화면의 3D 그린에서 퍼팅을 연습하는 Windows 프로그램입니다.
+          공의 속도·방향·거리를 바로 보여 주고, 모든 퍼팅을 자동으로 기록합니다.
+        </p>
+        <ul class="feats">
+          <li><b>연습 모드</b><span>평지·경사 그린, 목표 거리 반복 연습, 가이드·격자·미니맵</span></li>
+          <li><b>대전 모드</b><span>최대 4명이 홀을 돌며 타수 대결</span></li>
+          <li><b>드릴 · 게임 7종</b><span>파 18 코스, 거리감 존, 클락 드릴, 그린 읽기 훈련 등</span></li>
+          <li><b>기록 · 통계</b><span>거리별 홀인율, 거리 오차 추이, 방향 분포, 정지 위치 히트맵</span></li>
+          <li><b>퍼팅 진단</b><span>투어 선수 대략값과 비교, 주간 리포트, 배지</span></li>
+          <li><b>스윙 영상</b><span>웹캠·IP 카메라로 퍼팅 순간을 자동 녹화</span></li>
+          <li><b>음성 안내</b><span>그린 경사를 "컵 몇 개" 단위로 읽어 줌</span></li>
+          <li><b>여러 사용자</b><span>플레이어별 기록 따로 저장</span></li>
+        </ul>
+      </div>
+
+      <aside class="side">
+        <a class="dl" id="dl-putt" href="#" data-tag="putt-studio-v0.2.2" data-file="PuttStudio_v0.2.2.zip">
+          ⬇ 다운로드<small>v0.2.2 · zip · 67MB</small>
+        </a>
+        <div class="meta">
+          <div><span class="k">버전</span><span class="v">0.2.2</span></div>
+          <div><span class="k">업데이트</span><span class="v">2026-12-20</span></div>
+          <div><span class="k">운영체제</span><span class="v">Windows 10 / 11 (64비트)</span></div>
+          <div><span class="k">필요 장비</span><span class="v">ZeroPutt 센서<br>블루투스 LE</span></div>
+          <div><span class="k">선택</span><span class="v">웹캠 또는 IP 카메라</span></div>
+        </div>
+        <p class="note">센서 없이 실행하면 화면 구경만 가능합니다. ZeroPutt는 해당 제조사의 상표입니다.</p>
+      </aside>
+    </div>
+
+    <details>
+      <summary>설치 · 실행 방법</summary>
+      <div class="in">
+        <ol>
+          <li>위 <b>다운로드</b> 버튼으로 zip 파일을 받습니다.</li>
+          <li>zip 파일을 마우스 오른쪽 버튼 → <b>압축 풀기</b>로 원하는 곳(예: <code>C:\PuttStudio</code>)에 풉니다.</li>
+          <li><code>PuttStudio</code> 폴더 안의 <code>PuttStudio.exe</code>를 실행합니다.</li>
+          <li>센서 전원을 켜면 자동으로 연결됩니다. 휴대폰 ZeroPutt 앱이 센서에 연결되어 있으면 PC에서는 연결되지 않으니, 휴대폰 앱은 꺼 주세요.</li>
+        </ol>
+      </div>
+    </details>
+    <details>
+      <summary>"Windows의 PC 보호" 경고가 뜰 때</summary>
+      <div class="in">
+        개인이 만든 프로그램이라 코드 서명이 없어서 처음 실행할 때 파란 경고 창이 뜰 수 있습니다.
+        <b>추가 정보</b>를 누른 뒤 <b>실행</b>을 누르면 됩니다.
+      </div>
+    </details>
+    <details>
+      <summary>기록은 어디에 저장되나요?</summary>
+      <div class="in">
+        모든 퍼팅 기록과 영상은 <code>문서\PuttPractice</code> 폴더에 저장됩니다.
+        새 버전으로 바꿀 때는 프로그램 폴더만 지우고 새로 풀면 되고, 기록은 그대로 남습니다.
+      </div>
+    </details>
+    <details>
+      <summary>업데이트 내역</summary>
+      <div class="in">
+        <ul>
+          <li><b>v0.2.2</b> (2026-12-20): 음성 안내, 스윙 영상(웹캠·IP 카메라), 퍼팅 진단·배지, 드릴 추가</li>
+          <li><b>v0.1.0</b> (2026-12-19): 첫 버전</li>
+        </ul>
+        <p style="margin:10px 0 0">지난 버전은 <a id="rel-putt" href="#">릴리스 목록</a>에서 받을 수 있습니다.</p>
+      </div>
+    </details>
+  </article>
+</main>
+
+<footer>
+  <div class="wrap">© 2026 JUN · 개인이 만든 프로그램으로, 사용에 따른 문제는 책임지지 않습니다.</div>
+</footer>
+
+<script>
+  // 다운로드 링크는 GitHub Releases 주소로 만듭니다.
+  // 주소가 https://아이디.github.io 이면 아이디를 자동으로 읽습니다.
+  // 다른 주소에서 쓸 때는 아래 GH_USER / GH_REPO를 직접 적어 주세요.
+  const GH_USER = '';
+  const GH_REPO = '';
+  const host = location.hostname;
+  const user = GH_USER || (host.endsWith('.github.io') ? host.split('.')[0] : '');
+  const repo = GH_REPO || (user ? `${user}.github.io` : '');
+  document.querySelectorAll('a.dl[data-tag]').forEach(a => {
+    if (user) a.href = `https://github.com/${user}/${repo}/releases/download/${a.dataset.tag}/${a.dataset.file}`;
+    else a.addEventListener('click', e => { e.preventDefault(); alert('GitHub Pages에 올린 뒤에 다운로드가 동작합니다.'); });
+  });
+  const rel = document.getElementById('rel-putt');
+  if (user) rel.href = `https://github.com/${user}/${repo}/releases`;
+</script>
+</body>
+</html>
