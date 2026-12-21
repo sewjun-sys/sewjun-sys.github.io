@@ -88,6 +88,9 @@
   details li { margin: 4px 0; }
   code, kbd { background: #0b100e; border: 1px solid var(--line); border-radius: 6px; padding: 1px 6px; font-size: 13px; }
 
+  .comments { background: var(--panel); border: 1px solid var(--line); border-radius: 18px; padding: 24px 28px; margin-bottom: 40px; }
+  .comments h2 { margin: 0 0 4px; font-size: 22px; }
+  .comments .sub { margin: 0 0 18px; color: var(--muted); font-size: 14px; }
   footer { border-top: 1px solid var(--line); padding: 24px 0 40px; color: var(--muted); font-size: 13px; }
 </style>
 </head>
@@ -96,7 +99,7 @@
 <header class="top">
   <div class="wrap">
     <a class="logo" href="../" style="color:inherit;text-decoration:none">JUN's <span>Apps</span></a>
-    <nav><a href="../">← 전체 프로그램</a></nav>
+    <nav><a href="#comments">질문 · 댓글</a><a href="../">← 전체 프로그램</a></nav>
   </div>
 </header>
 
@@ -184,6 +187,28 @@
       </div>
     </details>
   </article>
+
+  <!-- ───────────── 질문 · 댓글 (giscus: 저장소 Discussions에 저장) ───────────── -->
+  <section class="comments" id="comments">
+    <h2>질문 · 댓글</h2>
+    <p class="sub">설치나 사용 중 궁금한 점, 버그, 바라는 기능을 남겨 주세요. 댓글을 쓰려면 GitHub 계정으로 로그인해야 합니다. 읽기는 누구나 할 수 있습니다.</p>
+    <script src="https://giscus.app/client.js"
+        data-repo="sewjun-sys/sewjun-sys.github.io"
+        data-repo-id="R_kgDOWauo-g"
+        data-category="Announcements"
+        data-category-id="DIC_kwDOWauo-s4DOAeX"
+        data-mapping="pathname"
+        data-strict="1"
+        data-reactions-enabled="1"
+        data-emit-metadata="0"
+        data-input-position="top"
+        data-theme="dark_dimmed"
+        data-lang="ko"
+        data-loading="lazy"
+        crossorigin="anonymous"
+        async>
+    </script>
+  </section>
 </main>
 
 <footer>
