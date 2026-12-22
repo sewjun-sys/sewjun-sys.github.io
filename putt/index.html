@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>JUN's Apps · 자작 퍼팅연습 (ZeroPutt 호환)</title>
-<meta name="description" content="제로펏(ZeroPutt) 센서를 PC에서 쓰는 자작 퍼팅 연습 프로그램 '퍼팅 스튜디오' 다운로드">
+<meta name="description" content="제로펏(ZeroPutt) 센서를 PC와 안드로이드 폰·태블릿에서 쓰는 자작 퍼팅 연습 프로그램 '퍼팅 스튜디오' 다운로드">
 <style>
   :root {
     --bg: #0f1412; --panel: #161d1a; --line: #25302b; --text: #e9efe9; --muted: #9aa8a0;
@@ -106,7 +106,7 @@
 <main class="wrap">
   <section class="intro">
     <h1>자작 퍼팅연습 (ZeroPutt 호환)</h1>
-    <p>제로펏(ZeroPutt) 퍼팅 센서를 순정 앱 대신 PC에서 쓰려고 직접 만든 퍼팅 연습 프로그램 '퍼팅 스튜디오'입니다.</p>
+    <p>제로펏(ZeroPutt) 퍼팅 센서를 순정 앱 대신 PC나 안드로이드 폰·태블릿에서 쓰려고 직접 만든 퍼팅 연습 프로그램 '퍼팅 스튜디오'입니다.</p>
     <p class="disc">※ 개인적으로 만든 비공식 프로그램입니다. 제로펏 제조사와는 관계가 없습니다.</p>
   </section>
 
@@ -121,8 +121,9 @@
         <h2>퍼팅 스튜디오</h2>
         <p class="slogan">매일 3분, 퍼팅이 바뀐다.</p>
         <p class="desc">
-          ZeroPutt 퍼팅 센서를 PC에 블루투스로 연결해, 큰 화면의 3D 그린에서 퍼팅을 연습하는 Windows 프로그램입니다.
+          ZeroPutt 퍼팅 센서를 블루투스로 연결해, 3D 그린에서 퍼팅을 연습하는 프로그램입니다.
           공의 속도·방향·거리를 바로 보여 주고, 모든 퍼팅을 자동으로 기록합니다.
+          <b>Windows PC</b>용과 <b>안드로이드 폰·태블릿</b>용이 있고, 기능은 거의 같습니다.
         </p>
         <ul class="feats">
           <li><b>연습 모드</b><span>평지·경사 그린, 목표 거리 반복 연습, 가이드·격자·미니맵</span></li>
@@ -130,7 +131,7 @@
           <li><b>드릴 · 게임 7종</b><span>파 18 코스, 거리감 존, 클락 드릴, 그린 읽기 훈련 등</span></li>
           <li><b>기록 · 통계</b><span>거리별 홀인율, 거리 오차 추이, 방향 분포, 정지 위치 히트맵</span></li>
           <li><b>퍼팅 진단</b><span>투어 선수 대략값과 비교, 주간 리포트, 배지</span></li>
-          <li><b>스윙 영상</b><span>웹캠·IP 카메라로 퍼팅 순간을 자동 녹화</span></li>
+          <li><b>스윙 영상</b><span>웹캠·IP 카메라(PC), 폰 카메라(안드로이드)로 자동 녹화</span></li>
           <li><b>음성 안내</b><span>그린 경사를 "컵 몇 개" 단위로 읽어 줌</span></li>
           <li><b>여러 사용자</b><span>플레이어별 기록 따로 저장</span></li>
         </ul>
@@ -138,12 +139,16 @@
 
       <aside class="side">
         <a class="dl" id="dl-putt" href="#" data-tag="putt-studio-v0.2.2" data-file="PuttStudio_v0.2.2.zip">
-          ⬇ 다운로드<small>v0.2.2 · zip · 67MB</small>
+          ⬇ Windows PC용<small>v0.2.2 · zip · 67MB</small>
+        </a>
+        <a class="dl" id="dl-putt-android" href="#" data-tag="putt-android-v0.2.2-m4" data-file="PuttStudio_v0.2.2_android.apk">
+          ⬇ 안드로이드 폰·태블릿용<small>v0.2.2-m4 · apk · 2.2MB</small>
         </a>
         <div class="meta">
           <div><span class="k">버전</span><span class="v">0.2.2</span></div>
           <div><span class="k">업데이트</span><span class="v">2026-12-20</span></div>
-          <div><span class="k">운영체제</span><span class="v">Windows 10 / 11 (64비트)</span></div>
+          <div><span class="k">PC</span><span class="v">Windows 10 / 11 (64비트)</span></div>
+          <div><span class="k">폰·태블릿</span><span class="v">Android 8.0 이상<br>(아이폰·아이패드 미지원)</span></div>
           <div><span class="k">필요 장비</span><span class="v">ZeroPutt 센서<br>블루투스 LE</span></div>
           <div><span class="k">선택</span><span class="v">웹캠 또는 IP 카메라</span></div>
         </div>
@@ -152,14 +157,29 @@
     </div>
 
     <details>
-      <summary>설치 · 실행 방법</summary>
+      <summary>Windows PC 설치 · 실행 방법</summary>
       <div class="in">
         <ol>
-          <li>위 <b>다운로드</b> 버튼으로 zip 파일을 받습니다.</li>
+          <li>위 <b>Windows PC용</b> 버튼으로 zip 파일을 받습니다.</li>
           <li>zip 파일을 마우스 오른쪽 버튼 → <b>압축 풀기</b>로 원하는 곳(예: <code>C:\PuttStudio</code>)에 풉니다.</li>
           <li><code>PuttStudio</code> 폴더 안의 <code>PuttStudio.exe</code>를 실행합니다.</li>
           <li>센서 전원을 켜면 자동으로 연결됩니다. 휴대폰 ZeroPutt 앱이 센서에 연결되어 있으면 PC에서는 연결되지 않으니, 휴대폰 앱은 꺼 주세요.</li>
         </ol>
+      </div>
+    </details>
+    <details>
+      <summary>안드로이드 폰·태블릿 설치 · 실행 방법</summary>
+      <div class="in">
+        <img src="../putt-android.webp" width="1280" height="967" alt="태블릿에서 실행한 퍼팅 스튜디오 연습 화면" style="display:block;width:100%;height:auto;border-radius:10px;margin:4px 0 14px">
+        <ol>
+          <li>폰이나 태블릿에서 위 <b>안드로이드 폰·태블릿용</b> 버튼을 눌러 apk 파일을 받습니다.</li>
+          <li>받은 파일을 누르고, "출처를 알 수 없는 앱" 안내가 나오면 그 앱(크롬, 내 파일 등)에 <b>설치 허용</b>을 켭니다.
+            플레이스토어 앱이 아니라서 처음 한 번 필요합니다.</li>
+          <li>앱을 처음 켜면 <b>근처 기기(블루투스)</b> 권한을 묻습니다. 센서와 연결하려면 <b>허용</b>해 주세요.</li>
+          <li>센서 전원을 켜면 자동으로 연결됩니다. ZeroPutt 순정 앱이나 PC 프로그램이 센서에 연결되어 있으면 연결되지 않으니 먼저 꺼 주세요.</li>
+        </ol>
+        <p style="margin:10px 0 0">화면은 가로로 고정됩니다. 폰에서는 연습 화면 위쪽의 <b>패널</b>·<b>통계표</b> 버튼으로 패널을 여닫을 수 있습니다.
+        스윙 녹화는 설정에서 켜고, 후면/전면 카메라를 고릅니다. 와이파이(IP) 카메라 연결은 PC 버전에서만 됩니다.</p>
       </div>
     </details>
     <details>
@@ -172,14 +192,17 @@
     <details>
       <summary>기록은 어디에 저장되나요?</summary>
       <div class="in">
-        모든 퍼팅 기록과 영상은 <code>문서\PuttPractice</code> 폴더에 저장됩니다.
-        새 버전으로 바꿀 때는 프로그램 폴더만 지우고 새로 풀면 되고, 기록은 그대로 남습니다.
+        <b>PC</b>: 모든 퍼팅 기록과 영상은 <code>문서\PuttPractice</code> 폴더에 저장됩니다.
+        새 버전으로 바꿀 때는 프로그램 폴더만 지우고 새로 풀면 되고, 기록은 그대로 남습니다.<br><br>
+        <b>안드로이드</b>: 기록은 앱 안에 저장됩니다. 새 버전 apk를 그대로 덮어 설치하면 기록이 유지되지만, <b>앱을 지우면 기록도 지워지니</b>
+        설정 → 목표 · 데이터 → <b>백업 저장</b>으로 가끔 백업해 두세요(다운로드/PuttStudio 폴더). 백업 파일은 <b>기록 가져오기</b>로 다시 불러옵니다.
       </div>
     </details>
     <details>
       <summary>업데이트 내역</summary>
       <div class="in">
         <ul>
+          <li><b>안드로이드 v0.2.2-m4</b> (2026-12-22): 안드로이드 폰·태블릿 버전 첫 공개</li>
           <li><b>v0.2.2</b> (2026-12-20): 음성 안내, 스윙 영상(웹캠·IP 카메라), 퍼팅 진단·배지, 드릴 추가</li>
           <li><b>v0.1.0</b> (2026-12-19): 첫 버전</li>
         </ul>
